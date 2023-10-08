@@ -12,8 +12,8 @@ Ovaj dokument je namijenjen članovima projektnog tima koji su odgovorni za impl
 
 Oznaka | Naziv | Kratki opis 
 ------ | ----- | ----------- 
-F01 | Početna stranica | Prikaz svih prijavljenih događaja i pretraživanje sportova, timova, igraca, događaja i organizacija.
-F02 | Login i registracija | Registracija u aplikaciju kao neka organizacija koja organizira sportski događaj ili kao obican korisnik koji se može prijaviti za organizirani sportski događaj. Također, regirastracija kao moderator koji u suradnji sa organizatorima upravlja tijek događaja u aplikaciji. 
+F01 | Početna stranica | Prikaz svih prijavljenih događaja i pretraživanje sportova, timova, igrača, događaja i organizacija.
+F02 | Login i registracija | Registracija u aplikaciju kao neka organizacija koja organizira sportski događaj ili kao običan korisnik koji se može prijaviti za organizirani sportski događaj. Također, registracija kao moderator koji u suradnji sa organizatorima upravlja tijek događaja u aplikaciji. 
 F03 | Pregled korisničkog računa | Svaki korisnik će imati pristup svom korisničkom računu na kojem će biti prikazane osnovne informacije. Moderator će uz to imati popis događaja koje je odradio ili događaje za koje je trenutno zadužen. Korisnik će imati uvid u prijavljene događaje, statistiku te timove kojim pripada. 
 F04 | Kreiranje tima | Forma koju ispunjava korisnik koji kreira tim, kada se forma ispuni korisnik dobiva jedinstveni kod koji korisnik prosljeđuje drugim korisnicima koje korisnik želi u svom timu. 
 F05 | Prijava sportskog događaja | Prijaviti sportski događaj mogu samo korisnici koji su prijavljeni kao sportska organizacija. Prijavu će izvršiti tako da popune obrazac za prijavu. Svaka prijava mora biti odobrena od strane administratora. 
@@ -22,7 +22,7 @@ F07 | Izvještaji | Izvještaj o odigranom turniru koji se odnosi na općenite i
 F08 | Unos rezultata | Forma koju moderator koristi za vrijeme događaja, gdje upisuje rezultate te igrače koji su ostvarili pogodak.| Administrator ima prikaz generiranih zahtjeva za određeni događaj, koje on može odobriti ili odbiti, također dodjeljuje moderatora događaju. 
 F10 | Generiranje događaja | Moderator na početku događaja odabire strukturu te generira raspored utakmica (po skupinama, eliminacijski turnir itd.) 
 F11 | Pregled turnira | Forma koja će prikazivati turnire s mogućnošću filtriranja prošlih i onih koji će se tek održati. Turniri su sortirani po datumu s mogućnošću sortiranja po vrsti sporta. Također, postoji opcija da se klikom na nadolazeći događaj može prijaviti na navedeni turnir. Odabirom odigranog turnira se otvara izvještaj s podatcima navedenog turnira. 
-F12 | Generiranje timova | Korisnik ukoliko nema prethodno dogovoren tim može odabrati opciju da se sam prijavi te će mu se, ukoliko se skupi dovoljno igrača za tim, dodijeliti tim, inače će dobiti povratnu pokruku da se tim nije uspio sastaviti 
+F12 | Generiranje timova | Korisnik ukoliko nema prethodno dogovoren tim može odabrati opciju da se sam prijavi te će mu se, ukoliko se skupi dovoljno igrača za tim, dodijeliti tim, inače će dobiti povratnu poruku da se tim nije uspio sastaviti 
 
 ## 1.4 Nefunkcionalni zahtjevi
 **Performanse**
@@ -73,22 +73,22 @@ Prikazani ERA model bio nam je temelj za izradu fizičke baze podataka, Microsof
 
 ## 2.7 Početna stranica (Niki Hercigonja)
 ### 2.7.1 Opis
-Početna stranica prikazuje sve događaje koji su odobreni od strane administratora, tj. Koji su aktivni ili su se već odvili. Ti događaji se mogu filtrirati po vrsti sporta te  ovisno o tome da li je događaj u tijeku tj. Može li se još prijaviti na događaj, i da li je događaj prošao. Također imamo mogučnost pretraživanja igrača, timova i organizacija. Na vrhu imamo i menu traku, koja ovisi o kojem je korisniku riječ, tj. Koji je korisnik prijavljen. Ako je prijavljen samo običan korisnik onda on vidi dodatno „Kreiraj tim“, ako je prijavljen moderator on uz opciju registriranog korisnika također vidi i opciju „Dodijeljeni događaji“, ako je prijavljen administrator on uz opciju običnog korisnika također ima opciju „Odobri događaje“. Neregistrirani korisnik ima mogučnost pregleda događaja, igrača, timova i organizacija, ali ako želi osnovati tim te se prijaviti na određene događaje mora se prijaviti. Stoga dodatne opcije su mu „Prijava“ i „Registracija“.
+Početna stranica prikazuje sve događaje koji su odobreni od strane administratora, tj. Koji su aktivni ili su se već odvili. Ti događaji se mogu filtrirati po vrsti sporta te  ovisno o tome da li je događaj u tijeku tj. Može li se još prijaviti na događaj, i da li je događaj prošao. Također imamo mogućnost pretraživanja igrača, timova i organizacija. Na vrhu imamo i menu traku, koja ovisi o kojem je korisniku riječ, tj. Koji je korisnik prijavljen. Ako je prijavljen samo običan korisnik onda on vidi dodatno „Kreiraj tim“, ako je prijavljen moderator on uz opciju registriranog korisnika također vidi i opciju „Dodijeljeni događaji“, ako je prijavljen administrator on uz opciju običnog korisnika također ima opciju „Odobri događaje“. Neregistrirani korisnik ima mogućnost pregleda događaja, igrača, timova i organizacija, ali ako želi osnovati tim te se prijaviti na određene događaje mora se prijaviti. Stoga dodatne opcije su mu „Prijava“ i „Registracija“.
 
 ### 2.7.2 Početna stranica opisana dijagramom klasa
-Za početnu stranicu koristit čemo klase navedene na sljedećem dijagramu. Podatke koje dohvaćamo iz baze podataka mogu vidjeti svi korisnici te ćemo koristiti sljedeće metode za dohvačanje tih podataka: „DohvatiPopisIgraca()“, „DohvatiPopisTimova“, „DohvatiPopisOrganizacija“, „DohvatiPopisDogađaja“. Ova stranica ne zahtjeva nikakva kreiranja novih instanci ili slično, stoga nema potrebe previše govoriti o njoj. Najbolje ćemo opisati ovu funkcionalnost prikazom formi.
+Za početnu stranicu koristit ćemo klase navedene na sljedećem dijagramu. Podatke koje dohvaćamo iz baze podataka mogu vidjeti svi korisnici te ćemo koristiti sljedeće metode za dohvaćanje tih podataka: „DohvatiPopisIgraca()“, „DohvatiPopisTimova“, „DohvatiPopisOrganizacija“, „DohvatiPopisDogađaja“. Ova stranica ne zahtjeva nikakva kreiranja novih instanci ili slično, stoga nema potrebe previše govoriti o njoj. Najbolje ćemo opisati ovu funkcionalnost prikazom formi.
 
 [![OpcijeAdminaDijagramKlasa](https://user-images.githubusercontent.com/72389825/167315004-c99522f9-cc8b-4de5-a9cd-aeda44f59a03.jpeg)](https://user-images.githubusercontent.com/72389825/167315004-c99522f9-cc8b-4de5-a9cd-aeda44f59a03.jpeg)
 
 
 ### 2.7.3 Model podataka
-Model podataka početne stranice sadrži nekoliko osnovnih tablica podataka iz baze poput „Korisnik“ gdje su spremljeni svi podatci o korisnicima poput registriranog korisnika, moderatora te administratora. Korisnik organizacija čemo spremati u posebnu tablicu zbog razloga što oni imaju drugačije osobne podatke te drugačiju ulogu u aplikaciji. Uloga organizacije je da kreira neki događaj, tj. kao što vidimo iz modela podataka organizacija može kreirati koliko god događaja dok događaj može imati samo jednog organizatora. Organizacija nema mogučnost prijave na događaj. Također posebno moramo istaknuti tablicu „clanovi_tima“, ovdje se spremaju svi clanovi nekog tima. Što znači da korisnik zapravo može biti dio više timova.  
+Model podataka početne stranice sadrži nekoliko osnovnih tablica podataka iz baze poput „Korisnik“ gdje su spremljeni svi podatci o korisnicima poput registriranog korisnika, moderatora te administratora. Korisnik organizacija ćemo spremati u posebnu tablicu zbog razloga što oni imaju drugačije osobne podatke te drugačiju ulogu u aplikaciji. Uloga organizacije je da kreira neki događaj, tj. kao što vidimo iz modela podataka organizacija može kreirati koliko god događaja dok događaj može imati samo jednog organizatora. Organizacija nema mogućnost prijave na događaj. Također posebno moramo istaknuti tablicu „clanovi_tima“, ovdje se spremaju svi članovi nekog tima. Što znači da korisnik zapravo može biti dio više timova.  
 
 [![ModelPodatakaPocetna](https://user-images.githubusercontent.com/72389825/167315025-47b1bac0-e9d5-44a5-be34-2d04559e0e3b.png)](https://user-images.githubusercontent.com/72389825/167315025-47b1bac0-e9d5-44a5-be34-2d04559e0e3b.png)
 
 
 ### 2.7.4 Prikaz forme potrebne za realizaciju Početne stranice
-Postoje 4 vrste početnih stranica, kao što je rečeno prije. Ovdje čemo prikazati forme za „Neregistriranog korisnika“, „Registriranog korisnika“ , „Moderatora“ , „Administratora“ i „Organizacije“. Forme se razlikuju ovisno o ulogi korisnika te njihovim dodatnim funkcionalnostima.
+Postoje 4 vrste početnih stranica, kao što je rečeno prije. Ovdje ćemo prikazati forme za „Neregistriranog korisnika“, „Registriranog korisnika“ , „Moderatora“ , „Administratora“ i „Organizacije“. Forme se razlikuju ovisno o ulozi korisnika te njihovim dodatnim funkcionalnostima.
 
 [![PočetnaNeregistrirani](https://user-images.githubusercontent.com/72389825/167315056-c7fa0f61-5640-411e-b179-8645d2009f9f.PNG)](https://user-images.githubusercontent.com/72389825/167315056-c7fa0f61-5640-411e-b179-8645d2009f9f.PNG)
 
@@ -108,7 +108,7 @@ Forma administratora pod dodatne mogućnosti ima „Odobravanje događaja“. Ta
 
 [![PočetnaAdministrator](https://user-images.githubusercontent.com/72389825/167315076-19de9fe7-59e9-44da-91f5-47f75facf372.PNG)](https://user-images.githubusercontent.com/72389825/167315076-19de9fe7-59e9-44da-91f5-47f75facf372.PNG)
 
-Na kraju imamo i početnu stranicu za organizacije koja za dodatnu mogučnost ima „Prijavi sportski događaj“. Ta funkcionalnost omogučava kreiranje novog događaja, no taj događaj mora biti odobren od strane administratora.
+Na kraju imamo i početnu stranicu za organizacije koja za dodatnu mogućnost ima „Prijavi sportski događaj“. Ta funkcionalnost omogućava kreiranje novog događaja, no taj događaj mora biti odobren od strane administratora.
 
 [![PočetnaOrganizacija](https://user-images.githubusercontent.com/72389825/167315078-df731ee7-17b0-478d-9595-d0962a513fcf.PNG)](https://user-images.githubusercontent.com/72389825/167315078-df731ee7-17b0-478d-9595-d0962a513fcf.PNG)
 
@@ -671,25 +671,25 @@ Ovisno o izboru izvještaja, administrator može izabrati između izvještaja o 
 U Ovom dijelu ćemo objasniti funkcionalnost unosa rezultata na nekoj utakmici.
 
 ### 2.14.1 Opis
-Ova funkcionalnost se odnosi na pračenje statistike neke utakmice, tj. rezultat turnira. Također pratimo statistiku svakog igraca koji igra tu utakmicu. Kao što smo rekli postoje 3 sporta koja mogu koristiti ovu aplikaciju a to su košarka (5v5 ili 3v3), nogomet (5+1) ili rukomet. Kao što znamo U nogometu samo pratimo postignute pogotke i asistencije. Znamo da postoje razna isključenja ili prekršaji ali oni nemaju utjecaj na statistiku stoga njih nečemo pratiti. Za rukomet se odnosi isto kao i na nogomet, no košarka je sport u kojemu imamo dodatne statistike kao što je uhvačen skok, također imamo opciju i zabijenog šuta koji vrijedi 2 poena ili trice koja vrijedi 3 poena. Stoga smo posebno napravili formu za košarku i nogomet i rukomet koje koriste istu formu.   
+Ova funkcionalnost se odnosi na praćenje statistike neke utakmice, tj. rezultat turnira. Također pratimo statistiku svakog igrača koji igra tu utakmicu. Kao što smo rekli postoje 3 sporta koja mogu koristiti ovu aplikaciju a to su košarka (5v5 ili 3v3), nogomet (5+1) ili rukomet. Kao što znamo U nogometu samo pratimo postignute pogotke i asistencije. Znamo da postoje razna isključenja ili prekršaji ali oni nemaju utjecaj na statistiku stoga njih nećemo pratiti. Za rukomet se odnosi isto kao i na nogomet, no košarka je sport u kojemu imamo dodatne statistike kao što je uhvaćen skok, također imamo opciju i zabijenog šuta koji vrijedi 2 poena ili trice koja vrijedi 3 poena. Stoga smo posebno napravili formu za košarku i nogomet i rukomet koje koriste istu formu.   
 
 ### 2.14.2 Scenarij Unos rezultata
 
 *	Moderator pokreče utakmicu 
 *	Kada utakmica krene moderator prati tijek utakmice
-*	Ako je postignut bilo kakav učinak koji se prati onda moderator odma ga zabilježava
+*	Ako je postignut bilo kakav učinak koji se prati onda moderator odmah ga zabilježaba
 *	Utakmica završava
 *	Podatci o ishodu se prijenose u turnir
 *	Podatci o statistici igrača se spremaju u bazu
 
 ### 2.14.3 Slučaj korištenja Unos rezultata opisan dijagramom klasa
-Klase koje su potrebne za ovu funkcionalnost su „Tim“ kako bi dohvatili timove koji igraju, „Korisnik“ za dohvačanje korisnika te najbitnije „StatistikaIgraca“ kako bi mogli određenom igraču spremati statistiku. „Statistika igraca“ je apstraktna klasa koja se dijeli na dvije klase „StatistikaKošarka“ te „StatistikaNogometRukomet“ . U klasi „Repozitorij“ se nalaze metode koje spremaju statistiku o igraču te te rezultat utakmice.
+Klase koje su potrebne za ovu funkcionalnost su „Tim“ kako bi dohvatili timove koji igraju, „Korisnik“ za dohvaćanje korisnika te najbitnije „StatistikaIgraca“ kako bi mogli određenom igraču spremati statistiku. „Statistika igraca“ je apstraktna klasa koja se dijeli na dvije klase „StatistikaKošarka“ te „StatistikaNogometRukomet“ . U klasi „Repozitorij“ se nalaze metode koje spremaju statistiku o igraču te te rezultat utakmice.
 
 [![DijagramKlasaUnosRezultata](https://user-images.githubusercontent.com/72389825/167315104-84139dbb-97a9-460a-a3fe-140854f89c4d.png)](https://user-images.githubusercontent.com/72389825/167315104-84139dbb-97a9-460a-a3fe-140854f89c4d.png)
 
 
 ### 2.14.4 Slučaj korištenja Unos rezultata opisan dijagramom slijeda
-Ovaj dijagram prikazuje slijed korištenja unosa rezultata. Moderator pokreče turnir te u formi „OdabirFormataTurnira“ odabire format koji može biti „Knockout“ ili „GrupnaFaza“. Ovisno o odabiru se otvara drugačija forma. Ako je Knockout otvorit će se forma „TurnirKnockoutFormat“ koji prikazuje sljedecu utakmicu koje se mora odigrati te moderator klikom na tu opciju pokrece utakmicu. Kada utakmica završi vrača se RezultatUtakmice, gdje se spremio konačni ishod. Isto tako dijeluje aplikacija i ako se odabere ocija „GrupnaFaza“. 
+Ovaj dijagram prikazuje slijed korištenja unosa rezultata. Moderator pokreče turnir te u formi „OdabirFormataTurnira“ odabire format koji može biti „Knockout“ ili „GrupnaFaza“. Ovisno o odabiru se otvara drugačija forma. Ako je Knockout otvorit će se forma „TurnirKnockoutFormat“ koji prikazuje sljedecu utakmicu koje se mora odigrati te moderator klikom na tu opciju pokrece utakmicu. Kada utakmica završi vrača se RezultatUtakmice, gdje se spremio konačni ishod. Isto tako djeluje aplikacija i ako se odabere opcija „GrupnaFaza“. 
 
 [![UnosRezultataDijagramSlijeda vpd](https://user-images.githubusercontent.com/72389825/167315174-55314dde-91e8-41e6-bc19-ff4876e41490.png)](https://user-images.githubusercontent.com/72389825/167315174-55314dde-91e8-41e6-bc19-ff4876e41490.png)
 
@@ -706,7 +706,7 @@ Sljedeći dijagram opisuje unos rezultata nogometne ili rukometne utakmice.
 
 
 ### 2.14.6 Model podataka
-Model podataka za navedenu funkcionalnost koristi tablice prikazane na slici.  Tablica „clanovi_tima“ sprema sve clanove tima, ali tablica „prijava_za_turnir“ sadrži sve odabrane članove tima, tj. članove koji igraju turnir u kojem se odigrava navedena utakmica. Tablica „raspored_utakmica“ sadržava sve utakmice na nekom turniru, te će se pomoću tih podataka slagati formati turnira.
+Model podataka za navedenu funkcionalnost koristi tablice prikazane na slici.  Tablica „clanovi_tima“ sprema sve članove tima, ali tablica „prijava_za_turnir“ sadrži sve odabrane članove tima, tj. članove koji igraju turnir u kojem se odigrava navedena utakmica. Tablica „raspored_utakmica“ sadržava sve utakmice na nekom turniru, te će se pomoću tih podataka slagati formati turnira.
 
 [![ModelPodatakaUnosRezultata](https://user-images.githubusercontent.com/72389825/167315212-f6be0522-3403-4c66-9a40-0cda49c725c4.png)](https://user-images.githubusercontent.com/72389825/167315212-f6be0522-3403-4c66-9a40-0cda49c725c4.png)
 
@@ -720,7 +720,7 @@ Model podataka za navedenu funkcionalnost koristi tablice prikazane na slici.  T
         prekršaje
 
 ### 2.15.9 Prikaz formi potrebnih za realizaciju scenarija Unos rezultata 
-Forma za unos rezultata kada je košarkaška utakmica se razlikuje od utakmice nogometa i rukometa.  Kod košarkaške utakmice forma sadrži i dodatne mogučnosti za unos statistike igrača (skok, asistencije, prekršaji) te ima i mogučnosti za pribrojavanje dva ili tri poena ako je ostvarena dvica ili trica. Nogometna i rukometna utakmica sadrži samo poene i asistencije. Obje forme imaju isti prikaz timova te rezultata utakmice. Također možemo primjetiti i opcije za oduzimanje bodova, to je postavljeno samo zbog razloga ako moderator pogriješi u unosu da može ispraviti unos.
+Forma za unos rezultata kada je košarkaška utakmica se razlikuje od utakmice nogometa i rukometa.  Kod košarkaške utakmice forma sadrži i dodatne mogućnosti za unos statistike igrača (skok, asistencije, prekršaji) te ima i mogućnosti za pribrojavanje dva ili tri poena ako je ostvarena dvica ili trica. Nogometna i rukometna utakmica sadrži samo poene i asistencije. Obje forme imaju isti prikaz timova te rezultata utakmice. Također možemo primijetiti i opcije za oduzimanje bodova, to je postavljeno samo zbog razloga ako moderator pogriješi u unosu da može ispraviti unos.
 
 [![UnosRezultataKošarka](https://user-images.githubusercontent.com/72389825/167315243-fa3a375c-00a2-4cad-ade5-102315eccd55.PNG)](https://user-images.githubusercontent.com/72389825/167315243-fa3a375c-00a2-4cad-ade5-102315eccd55.PNG)
 
@@ -729,27 +729,27 @@ Forma za unos rezultata kada je košarkaška utakmica se razlikuje od utakmice n
 
 
 ## 2.15 Odobravanje sportskog događaja i dodjeljivanje moderatora (Niki Hercigonja)
-U Ovom poglavlju čemo detaljno razraditi funkcionalnost odobravanja sportskog događaja koji je prijavljen od strane organizacije no nije još odobren od administratora. Isto tako čemo dodijeliti moderatora tom događaju. 
+U Ovom poglavlju ćemo detaljno razraditi funkcionalnost odobravanja sportskog događaja koji je prijavljen od strane organizacije no nije još odobren od administratora. Isto tako ćemo dodijeliti moderatora tom događaju. 
 
 ### 2.15.1 Opis
 Nakon što organizacija uspješno pošalje zahtjev za prijavom sportskog događaja, administrator mora prvo odobriti taj događaj te mu dodijeliti moderatore.   
 
-### 2.15.2 Scenarij Odobravanje događaja i dodijeljivanje moderatora 
+### 2.15.2 Scenarij Odobravanje događaja i dodjeljivanje moderatora 
 *	Administrator vidi popis svih događaja koji čekaju odobrenje
 *	Administrator odabire jedan događaj
 *	Klikom na „Pregled Događaja“ otvara formu gdje vidi informacije o događaju  
 *	Administrator odlučuje hoće li prihvatiti ili ne
-*	Ako administrator prihvati događaj otvara mu se forma za dodijeljivanje moderatora 
+*	Ako administrator prihvati događaj otvara mu se forma za dodjeljivanje moderatora 
 *	Sustav evidentira promjenu te sprema događaj u bazu te ga prikazuje svim korisnicima
 *	Ako administrator odbije događaj, mijenja status događaja na „Odbijen“
 
-### 2.15.3 Slučaj korištenja Odobravanje događaja i dodijeljivanje moderatora opisan dijagramom klasa
-Bitne Klase potrebne za odvijanje ove funkcionalnosti su „Korisnik“ te „Događaj“. U Klasi repozitorij se nalaze metode potrebne za dohvačanje svih moderatora prijavljenih u aplikaciji, kako bi se mogao dodijeliti moderator nekom događaju. 
+### 2.15.3 Slučaj korištenja Odobravanje događaja i dodjeljivanje moderatora opisan dijagramom klasa
+Bitne Klase potrebne za odvijanje ove funkcionalnosti su „Korisnik“ te „Događaj“. U Klasi repozitorij se nalaze metode potrebne za dohvaćanje svih moderatora prijavljenih u aplikaciji, kako bi se mogao dodijeliti moderator nekom događaju. 
 
 [![PočetnaStranicaDijagramKlasa](https://user-images.githubusercontent.com/72389825/167314638-d6b97628-a9ae-4200-a4a6-d8c66b4bf974.jpeg)](https://user-images.githubusercontent.com/72389825/167314638-d6b97628-a9ae-4200-a4a6-d8c66b4bf974.jpeg)
 
-### 2.15.4 Slučaj korištenja Odobravanje događaja i dodijeljivanje moderatora opisan dijagramom aktivnosti 
-Sljedeči dijagram će malo bolje prikazati aktivnosti koje su potrebne za ovu funkcionalnost, također se može prepoznati i sljed događaja.
+### 2.15.4 Slučaj korištenja Odobravanje događaja i dodjeljivanje moderatora opisan dijagramom aktivnosti 
+Sljedeći dijagram će malo bolje prikazati aktivnosti koje su potrebne za ovu funkcionalnost, također se može prepoznati i slijed događaja.
 
 [![Untitled](https://user-images.githubusercontent.com/72389825/189819666-169b60a1-f159-4a4a-b557-53bcac34e5f0.png)](https://user-images.githubusercontent.com/72389825/189819666-169b60a1-f159-4a4a-b557-53bcac34e5f0.png)
 
@@ -765,18 +765,18 @@ Model podataka za navedenu funkcionalnost izgleda ovako. Tablica korisnik nam je
 *	Administrator vidi samo događaje koji nisu odobreni
 *	Administrator mora dodati moderatora tom događaju 
 ### 2.15.7 Rezultirajuća stanja
-*	Događaj prihvačen
+*	Događaj prihvaćen
 *	Događaj odbijen
 ### 2.15.8 Poruke u aplikaciji
 *	Ukoliko administrator ne dodijeli moderatora ispisuje se poruka „Morate dodijeliti moderatora“ 
 
-### 2.15.9 Prikaz formi potrebnih za realizaciju scenarija Odobravanje događaja i dodijeljivanje modera
-Forma koja se otvara prikazuje popis svih događaja koji nisu odobreni od strane administratora. Također prikazuje dugme „Pregled događaja“ koja otvara formu sa svim informacijama o događaju. Također vidimo i opcije „Prihvati“ i „Odbij“ koje kada selektiramo određeni događaj nam daju mogučnost da odbijemo ili prihvatimo odabrani događaj. 
+### 2.15.9 Prikaz formi potrebnih za realizaciju scenarija Odobravanje događaja i dodjeljivanje moderatora
+Forma koja se otvara prikazuje popis svih događaja koji nisu odobreni od strane administratora. Također prikazuje dugme „Pregled događaja“ koja otvara formu sa svim informacijama o događaju. Također vidimo i opcije „Prihvati“ i „Odbij“ koje kada selektiramo određeni događaj nam daju mogućnost da odbijemo ili prihvatimo odabrani događaj. 
 
 [![AdministratorOdobriDogađaje](https://user-images.githubusercontent.com/72389825/167314811-c56045ef-984e-41c6-aa86-b1d5eb1834ee.PNG)](https://user-images.githubusercontent.com/72389825/167314811-c56045ef-984e-41c6-aa86-b1d5eb1834ee.PNG)
 
 
-Ukoliko administrator prihvati događaj, tj. klikne na opciju „Prihvati“, tada mu se otvara nova forma sa opcijom gdje može pronači moderatora te ga dodijeliti navedenom događaju.
+Ukoliko administrator prihvati događaj, tj. klikne na opciju „Prihvati“, tada mu se otvara nova forma sa opcijom gdje može pronaći moderatora te ga dodijeliti navedenom događaju.
 
 [![AdminDodijeljivanjeModeratoraDogađaju](https://user-images.githubusercontent.com/72389825/167314832-f2f597b4-4652-47ee-bd80-0680b5c94545.PNG)](https://user-images.githubusercontent.com/72389825/167314832-f2f597b4-4652-47ee-bd80-0680b5c94545.PNG)
 
@@ -806,7 +806,7 @@ U dijagramu aktivnosti je prikazan tijek generiranja turnira. Moderator na dan t
 
 ### 2.16.5 Slučaj korištenja Generiraj turnir opisan dijagramom slijeda 
 
-Knockout faza se može izvršiti samostalno ili nakon grupne faze. Jedina razlika je što se provjerava dali su parovi prethodno generirani. Ako nisu onda se generiraju, ali ako jesu izvlače se svi parovi za tu knockout razinu(npr.svi parovi osmine finala) i prikazuju na formi. Zatim se utakmice redom odigravaju. Nakon odigranih svih utakmica za tu knockout razinu dohvaćaju se idući parovi. Proces se ponavlja sve dok se ne odigra finale turnira. Na slici je prikazan dijagram slijeda za turnir s knockout fazom: 
+Knockout faza se može izvršiti samostalno ili nakon grupne faze. Jedina razlika je što se provjerava dali su parovi prethodno generirani. Ako nisu onda se generiraju, ali ako jesu izvlače se svi parovi za tu knockout razinu(npr. svi parovi osmine finala) i prikazuju na formi. Zatim se utakmice redom odigravaju. Nakon odigranih svih utakmica za tu knockout razinu dohvaćaju se idući parovi. Proces se ponavlja sve dok se ne odigra finale turnira. Na slici je prikazan dijagram slijeda za turnir s knockout fazom: 
 
 [![GeneriranjeKnockout](https://user-images.githubusercontent.com/101211307/177882828-53b647aa-5901-4e55-ad57-fc32701c6cea.jpg)](https://user-images.githubusercontent.com/101211307/177882828-53b647aa-5901-4e55-ad57-fc32701c6cea.jpg)
 
@@ -896,7 +896,7 @@ Iznimke:
 ### 2.18.4 Funkcionalnost Prijava za turnir opisana dijagramom slučaja korištenja
 Korisnik koji je registrirani korisnik, moderator ili administrator u interakciju sa sustavom može ući prilikom pregleda detalja turnira gdje može odabrati opciju prijave tima na događaj ili samostalne prijave na događaj. Kada se korisnik sam prijavljuje na događaj sustav mu nakon isteka roka prijava omogućuje provjeru statusa odnosno povratnu informaciju jesu li se timovi uspjeli generirati ili ne.
 
-[![UML slucaja generiranje timova](https://user-images.githubusercontent.com/93344998/177620634-a54b4671-7c56-4517-9609-88656188a533.png)](https://user-images.githubusercontent.com/93344998/177620634-a54b4671-7c56-4517-9609-88656188a533.png)
+[![UML slučaja generiranje timova](https://user-images.githubusercontent.com/93344998/177620634-a54b4671-7c56-4517-9609-88656188a533.png)](https://user-images.githubusercontent.com/93344998/177620634-a54b4671-7c56-4517-9609-88656188a533.png)
 
 ### 2.18.5 Slučaj korištenja Generiranje timova opisan dijagramom slijeda
 Slijed kojim se izvršava ova funkcionalnost započinje odabirom turnira za prijavu i otvaranjem forme za samostalnu prijavu. Nakon uspješne samostalne prijave korisnik je dodan u listu za generiranje i mora čekati završetak prijava kako bi se timovi mogli generirati. Prilikom odabira koji će se turniri prikazati kod provjere statusa provjerava se i je li lista za generiranje prazna. U slučaju da nije, timovi se pokušaju generirati i na kraju postupka se lista očisti.  
